@@ -1,5 +1,16 @@
 # :material-rocket-launch: Getting Started
 
+## Prerequisites of the Ritual
+
+| Vessel | What you need |
+|---|---|
+| **Python 3.10+** | Required for `pylsl`, `pyqt6`, `neurokit2` |
+| **Conda** | Recommended (pulls FluidSynth cleanly as a system dep) |
+| **GLNeuroTech BioRadio** | Optional for development; mock mode summons the same data shape without hardware |
+| **Speakers / headphones** | FluidSynth renders directly via WASAPI / DirectSound / WaveOut on Windows; equivalent OS drivers on macOS / Linux |
+
+---
+
 ## 1. Set up the environment
 
 ```bash
@@ -82,3 +93,18 @@ controller.stop()
     `on_classification()` is thread-safe and never blocks. Call it from the
     classifier loop as fast as you want — the MIDI engine handles debouncing
     and audio rendering on its own background thread.
+
+---
+
+## When the Ritual Falters
+
+| Symptom | The remedy |
+|---|---|
+| `make setup` fails on FluidSynth | Update Conda first (`conda update conda`); on Apple Silicon, prefer Conda-Forge channel for `pyfluidsynth` |
+| No BioRadio ports detected | Power-cycle the device and re-pair via Bluetooth at the OS level; `make gui-live` reads serial directly |
+| GUI connects but plots are flat | Confirm **START** was clicked after **Connect**, and that each channel's signal type matches the physical electrode placement |
+| `make ritual` times out finding LSL | Make sure the GUI is running with **Stream to LSL** checked; LSL discovery is local-network broadcast |
+| Silent at `make music` | WASAPI not available -> falls back automatically; if still silent, confirm OS-level volume + correct output device |
+| Classifier output is chaotic | Apply the bandpass + notch (already in `signal_processing.py`); check electrode contact and skin prep; record more training data for the noisy gesture |
+| macOS Bluetooth serial issues | macOS Sonoma 14+ has known BT-serial regressions; run the GUI on a Windows host with **Stream to LSL** and consume the LSL stream from macOS |
+| Pages-deploy build is silent | Confirm `docs.yml` was triggered by the push and that Pages is set to **Build and deployment / Source: GitHub Actions** in repo settings |

@@ -1,6 +1,9 @@
 [project]
 site_name = "Cosmic Horror"
-site_description = "Biosignal-controlled music — BioRadio Hackathon 2026"
+site_description = "Turning muscle signals into music: a BioRadio EMG system that maps 8 gestures to live MIDI, built in 24 hours at the AWARE-AI Spring Hackathon 2026 at RIT. Best AI Model."
+site_url = "https://victor-lockwood.github.io/Hackathon-2026-Cosmic-Horror/"
+repo_url = "https://github.com/Victor-Lockwood/Hackathon-2026-Cosmic-Horror"
+repo_name = "Victor-Lockwood/Hackathon-2026-Cosmic-Horror"
 site_author = "Team Cosmic Horror"
 copyright = "Team Cosmic Horror &middot; BioRadio Hackathon 2026"
 
@@ -18,6 +21,7 @@ extra_css = ["stylesheets/extra.css"]
 # Theme
 # ---------------------------------------------------------------------------
 [project.theme]
+custom_dir = "overrides"
 language = "en"
 
 features = [
